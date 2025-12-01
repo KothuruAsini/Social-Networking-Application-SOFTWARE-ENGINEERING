@@ -1,0 +1,30 @@
+<!-- public/index.html - Frontend UI -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ConnectShare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>ConnectShare - Chat Application</h2>
+    <div id="chat-box"></div>
+    <input id="message" type="text" placeholder="Type here...">
+    <button onclick="sendMessage()">Send</button>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        
+        function sendMessage() {
+            let msg = document.getElementById('message').value;
+            socket.emit('chat message', msg);
+            document.getElementById('message').value = '';
+        }
+        
+        socket.on('chat message', (msg) => {
+            let chatBox = document.getElementById('chat-box');
+            chatBox.innerHTML += '<p>' + msg + '</p>';
+        });
+    </script>
+</body>
+</html>
